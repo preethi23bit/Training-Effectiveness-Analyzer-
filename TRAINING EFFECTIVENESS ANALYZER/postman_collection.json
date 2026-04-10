@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Training Effectiveness Analyzer API",
+    "description": "API endpoints documenting the automated metrics gathering for the Training Effectiveness Analyzer.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login Session",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@company.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/auth/login",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Session Verification",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/auth/session",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "auth", "session"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employee Tracking",
+      "item": [
+        {
+          "name": "Fetch Available and Undergoing Courses",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/employee/trainings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "employee", "trainings"]
+            }
+          }
+        },
+        {
+          "name": "Submit Pre-Assessment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"training_id\": 1,\n    \"score\": 45\n}"
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/employee/pre-assessment",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "employee", "pre-assessment"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Administrative Actions",
+      "item": [
+        {
+          "name": "Fetch Analytics Matrices",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "http://localhost:5000/api/admin/dashboard",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "5000",
+              "path": ["api", "admin", "dashboard"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
